@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="projects.css">
+  <title>SalladShooter</title>
+</head>
+<body>
+  <div class="terminal">
+    <div class="term-head">
+      <p class="main">main</p>
+      <p class="filename" id="filename">projects-about/</p>
+    </div>
+    <div class="prompt">
+      <span class="start">&#x250c;&#x2574;</span><span class="gradient">&#x2591;&#x2592;&#x2593;</span><span class="time"> &#xf017; 12:00 </span>
+      <span class="separator">&#xe0b0;</span><span class="directory"> &#xf4d4; ~/salladshooter </span>
+      <span class="outside-separator">&#xe0b0;</span>
+      <br>
+      <span class="start">&#x2514;&#x2574;</span><span class="pointer">&#xead3; </span>
+      <span class="term-text"><span class="command">ls projects/</span><span class="cursor">_</span></span>
+    </div>
+    <div class="output">
+      <ul>
+        <li><span>phyal</span> -> <a href="https://phyal.vercel.app/" target="_blank">https://phyal.vercel.app</a></li>
+        <li><span>naviminga</span> -> <a href="https://salladshooter.github.io/Naviminga/" target="_blank">https://salladshooter.github.io/Naviminga</a></li>
+        <li><span>mdex</span> -> <a href="https://github.com/SalladShooter/mdex" target="_blank">https://github.com/SalladShooter/mdex</a></li>
+        <li><span>todo-terminal</span> -> <a href="https://pypi.org/project/todo-terminal/" target="_blank">https://pypi.org/project/todo-terminal/</a></li>
+        <li><span>input_loop</span> -> <a href="https://crates.io/crates/input_loop" target="_blank">https://crates.io/crates/input_loop</a></li>
+        <li><span>uwulang</span> -> <a href="https://github.com/SalladShooter/uwulang" target="_blank">https://github.com/SalladShooter/uwulang</a></li>
+      </ul>
+    </div>
+    <div class="prompt2">
+      <span class="start">&#x250c;&#x2574;</span><span class="gradient">&#x2591;&#x2592;&#x2593;</span><span class="time"> &#xf017; 12:00 </span>
+      <span class="separator">&#xe0b0;</span><span class="directory"> &#xf4d4; ~/salladshooter </span>
+      <span class="outside-separator">&#xe0b0;</span>
+      <br>
+      <span class="start">&#x2514;&#x2574;</span><span class="pointer">&#xead3; </span>
+      <span class="term-text"><span class="command2">cat projects-about/</span><span class="cursor2">_</span></span>
+    </div>
+    <div class="output2" id="project-about">
+      <ul>
+        <li>phyal.md</li>
+        <li>naviminga.md</li>
+        <li>mdex.md</li>
+        <li>todo-terminal.md</li>
+        <li>input_loop.md</li>
+        <li>uwulang.md</li>
+      </ul>
+      <hr><br>
+      <div id="project-description">
+        # My Projects<br><br>
+        These are some of my favorite projects that I have worked on.<br><br>
+        Try hovering over a project to read about it.
+      </div>
+    </div>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+    </div>
+  </div>
+  <script>
+    const filename = document.getElementById("filename");
+    const projectDescription = document.getElementById("project-description");
+    const items = document.querySelectorAll("#project-about ul li");
+
+    const names = [
+      "phyal.md",
+      "naviminga.md",
+      "mdex.md",
+      "todo-terminal.md",
+      "input_loop.md",
+      "uwulang.md"
+    ];
+
+    const about = [
+      `# phyal<br><br>
+### A Python web framework built for fullstack developers<br><br>
+- You can code fullstack all in the same file.
+      `,
+      `# naviminga<br><br>
+### A conlang I made<br><br>
+- Naviminga has an easy to search dictionary so you can find any word you need.
+      `,
+      `# mdex<br><br>
+### Markdown, but cooler...<br><br>
+- Outputs as HTML and can then easily run on the web.<br><br>
+- Markdown, but with clases and ids,
+      `,
+      `# todo-terminal<br><br>
+### TUI for organizing your next project<br><br>
+- A full todo app in your terminal so you can add and check off tasks to finish your next project
+      `,
+      `# input_loop<br><br>
+### Rust Crate to make taking input straightforward<br><br>
+- Create a variable and take an input, repeating until the correct datatype is given.
+      `,
+      `# uwulang<br><br>
+### Python but uwu-ified<br><br>
+- Code in Python with uwus and curly braces.
+      `,
+    ]
+
+    const defaultDescription = `
+# My Projects<br><br>
+These are some of my favorite projects that I have worked on.<br><br>
+Try hovering over a project to read about it.`;
+
+    projectDescription.innerHTML = defaultDescription;
+    filename.textContent = "projects-about/";
+
+    const output2 = document.getElementById("project-about");
+
+    output2.addEventListener("animationend", () => {
+      output2.style.pointerEvents = "auto";
+    });
+
+    items.forEach((li, i) => {
+      li.addEventListener("mouseenter", () => {
+        filename.textContent = names[i];
+        projectDescription.innerHTML = about[i];
+      });
+      li.addEventListener("mouseleave", () => {
+        filename.textContent = "projects-about/";
+        projectDescription.innerHTML = defaultDescription;
+      });
+    });
+  </script>
+</body>
+</html>

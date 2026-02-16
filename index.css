@@ -1,0 +1,99 @@
+@font-face {
+  font-family: 'Lilex';
+  src: url('LilexNerdFontMono-Regular.ttf') format('truetype');
+}
+
+:root {
+  --back: #223;
+  --back-light: #445;
+  --fore: #eef;
+  --fore-dim: #99a;
+  --gray: #556;
+  --green: #44ba67;
+  --red: #ea6767;
+  --yellow: #ffce00;
+  --blue: #6767ba;
+  --orange: #f78d02;
+}
+
+body, html {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: var(--back);
+  color: var(--fore);
+  font-family: 'Lilex', Arial;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+.menu {
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: auto auto;
+}
+
+.menu a {
+  color: var(--fore);
+  padding: 1ch;
+  border-top: 2px solid var(--back-light);
+  transition: all 0.125s ease-in-out;
+}
+
+.menu a:hover {
+  background: var(--fore-dim) !important;
+  border-top: 2px solid var(--fore-dim);
+}
+
+.term-head {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  padding: 0;
+  margin: 0 !important;
+}
+
+.main {
+  width: 100%;
+  background: var(--back);
+  padding: 1ch 0 1ch 1ch;
+  margin: 0 !important;
+  margin-bottom: 2ch;
+  border-bottom: 2px solid var(--back-light);
+}
+
+.filename {
+  display: none;
+  width: calc(50% + 4ch);
+  background: var(--back);
+  padding: 1ch;
+  margin: 0 !important;
+  margin-bottom: 2ch;
+  border-bottom: 2px solid var(--back-light);
+  border-left: 2px solid var(--back-light);
+}
+
+@media (min-width: 1340px) {
+  .filename {
+    display: block;
+    transform: translateX(0ch);
+  }
+  .main {
+    display: block;
+    width: 50% !important;
+  }
+}
